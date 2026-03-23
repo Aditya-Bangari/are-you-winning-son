@@ -3,21 +3,38 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0f0f12;
+  --foreground: #f4f4f5;
+  --sidebar-bg: #18181b;
+  --card-bg: #27272a;
+  --border: #3f3f46;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --muted: #71717a;
+  --success: #22c55e;
+  --warning: #f59e0b;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #fafafa;
+    --foreground: #18181b;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+    --border: #e4e4e7;
+    --muted: #71717a;
   }
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Smooth scrolling for GSAP ScrollTrigger */
+html {
+  scroll-behavior: smooth;
 }
 
 @layer utilities {
