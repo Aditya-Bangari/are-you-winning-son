@@ -1,18 +1,22 @@
-# Dashboard
+# Are You Winning, Son?
 
-A modern analytics dashboard built with Next.js, React, Tailwind CSS, GSAP, and Framer Motion.
+A financial dashboard with a dark mode aesthetic, built with Next.js, React, Tailwind CSS, GSAP, and Framer Motion.
 
 ## Tech Stack
 
-- **Next.js 14** — App Router, Server Components
+- **Next.js 14** — App Router
 - **React 18** — UI library
 - **Tailwind CSS** — Styling
-- **Framer Motion** — Component animations
-- **GSAP** — Scroll-triggered and timeline animations
+- **Framer Motion** — Animations
+- **GSAP** — Advanced animations
+- **Lucide React** — Icons
 
 ## Getting Started
 
 ```bash
+# Use Node 20+ (nvm)
+nvm use
+
 # Install dependencies
 npm install
 
@@ -22,6 +26,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Project Location
+
+**Important:** This project is located at `~/Desktop/ays-dashboard` (not inside `ays!`). The parent folder `ays!` contains a `!` character that breaks Webpack's path resolver. Always run commands from `ays-dashboard`.
+
 ## Scripts
 
 | Command | Description |
@@ -30,39 +38,3 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Build for production |
 | `npm run start` | Start production server |
 | `npm run lint` | Run ESLint |
-
-## Deployment
-
-### Vercel (recommended)
-
-1. Push to GitHub
-2. Import project at [vercel.com](https://vercel.com)
-3. Deploy — zero config needed
-
-### Node.js host (Railway, Render, etc.)
-
-```bash
-npm run build
-npm run start
-```
-
-Set `NODE_VERSION` to **18** or higher in your environment.
-
-## Project Structure
-
-```
-src/
-├── app/
-│   ├── (dashboard)/     # Route group
-│   │   ├── layout.tsx   # Dashboard layout (sidebar + header)
-│   │   ├── page.tsx     # Overview
-│   │   ├── analytics/
-│   │   ├── reports/
-│   │   └── settings/
-│   ├── globals.css
-│   └── layout.tsx
-└── components/
-    ├── layout/          # Sidebar, Header
-    ├── dashboard/       # StatCard, ChartSection
-    └── ui/              # AnimatedSection, GSAPScrollReveal
-```

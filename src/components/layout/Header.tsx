@@ -1,26 +1,64 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Bell, User, LayoutGrid, Wallet } from "lucide-react";
 
-export function Header() {
+export function Header({ pageTitle }: { pageTitle?: string }) {
+  const pathname = usePathname();
+
   return (
-    <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.4 }}
-      className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/80 px-8 backdrop-blur-md"
-    >
-      <h1 className="text-lg font-semibold">Overview</h1>
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-xl">
       <div className="flex items-center gap-4">
-        <input
-          type="search"
-          placeholder="Search..."
-          className="w-48 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 text-sm outline-none transition-colors placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
-        />
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent)] text-sm font-medium text-white">
-          A
-        </div>
+        <h1 className="text-lg font-bold text-white">
+          {pageTitle || "Are You Winning, Son?"}
+        </h1>
+        <nav className="hidden items-center gap-2 text-sm text-[var(--muted)] md:flex">
+          <Link
+            href="/"
+            className={pathname === "/" ? "text-[var(--accent)]" : "hover:text-white"}
+          >
+            Dashboard
+          </Link>
+          <span>/</span>
+          <Link
+            href="/budgeting"
+            className={pathname === "/budgeting" ? "text-[var(--accent)]" : "hover:text-white"}
+          >
+            Budgeting
+          </Link>
+          <span>/</span>
+          <Link
+            href="/investments"
+            className={pathname === "/investments" ? "text-[var(--accent)]" : "hover:text-white"}
+          >
+            Investments
+          </Link>
+          <span>/</span>
+          <Link
+            href="/net-worth"
+            className={pathname === "/net-worth" ? "text-[var(--accent)]" : "hover:text-white"}
+          >
+            Net Worth
+          </Link>
+        </nav>
       </div>
-    </motion.header>
+
+      <div className="flex items-center gap-2">
+        <button className="relative rounded-lg p-2 text-[var(--muted)] transition-colors hover:bg-white/5 hover:text-white">
+          <Bell className="h-5 w-5" />
+          <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-red-500" />
+        </button>
+        <button className="rounded-lg p-2 text-[var(--muted)] transition-colors hover:bg-white/5 hover:text-white">
+          <LayoutGrid className="h-5 w-5" />
+        </button>
+        <button className="rounded-lg p-2 text-[var(--muted)] transition-colors hover:bg-white/5 hover:text-white">
+          <Wallet className="h-5 w-5" />
+        </button>
+        <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--accent)]/50 bg-[var(--accent)]/10 text-[var(--accent)]">
+          <User className="h-4 w-4" />
+        </button>
+      </div>
+    </header>
   );
 }
