@@ -2,6 +2,14 @@
 
 A financial dashboard with a dark mode aesthetic, built with Next.js, React, Tailwind CSS, GSAP, and Framer Motion.
 
+**Live:** https://are-you-winning-son.vercel.app
+
+<p align="center">
+  <img src=".github/screenshots/desktop-dashboard.png" width="72%" alt="Dashboard on desktop" />
+  &nbsp;
+  <img src=".github/screenshots/mobile-dashboard.png" width="22%" alt="Dashboard on a phone" />
+</p>
+
 ## Tech Stack
 
 - **Next.js 14** — App Router
